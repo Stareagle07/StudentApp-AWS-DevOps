@@ -1,0 +1,21 @@
+🚀 I’m excited to share my AWS Cloud & DevOps project: StudentApp!
+
+I deployed a student registration application on AWS and worked hands-on with:
+
+☁️ Amazon VPC, public/private subnets, Internet Gateway and NAT Gateway
+⚖️ Application Load Balancer and EC2 Auto Scaling
+🖥️ EC2 with a Spring Boot backend (Java 17)
+🗄️ Amazon RDS for MySQL
+🌐 Amazon S3 static website hosting and Route 53 DNS
+🔐 AWS Certificate Manager and Systems Manager Parameter Store
+📊 CloudWatch metrics, logs, dashboard and alarms
+📩 Amazon SNS email notifications
+
+I also worked on deployment troubleshooting, AMI and Launch Template updates, health checks, database connectivity, and monitoring.
+
+This project helped me strengthen my practical understanding of AWS infrastructure, Linux, application deployment, networking, and monitoring.
+
+GitHub: [ADD YOUR REPOSITORY URL]
+Architecture diagram: [ATTACH architecture.png]
+
+#AWS #CloudComputing #DevOps #AmazonWebServices #Linux #EC2 #RDS #CloudWatch #S3 #LearningByDoing

@@ -1,0 +1,38 @@
+flowchart TB
+    U[Users / Browser]
+    DNS[Amazon Route 53<br/>Frontend domain + API subdomain]
+    S3[Amazon S3<br/>Static frontend website]
+    API[api.siddhanthiremath.online]
+    ALB[Application Load Balancer<br/>HTTPS 443 / ACM certificate<br/>HTTP to HTTPS redirect]
+
+    subgraph VPC["StudentApp VPC · 10.0.0.0/16 · eu-north-1"]
+      IGW[Internet Gateway]
+      subgraph PUB["Public subnets · 2 Availability Zones"]
+        ALB
+        NAT[NAT Gateway]
+      end
+      subgraph PRIV["Private application subnets · 2 Availability Zones"]
+        ASG[EC2 Auto Scaling Group<br/>Launch Template + custom AMI]
+        APP[Spring Boot 3.3.5<br/>Java 17 · Port 8080]
+        ASG --> APP
+      end
+      subgraph DATA["Private database tier"]
+        RDS[Amazon RDS for MySQL 8.4<br/>Private connectivity]
+      end
+      SSM[AWS Systems Manager<br/>Parameter Store · SecureString]
+      CW[Amazon CloudWatch<br/>Agent · Logs · Metrics · Dashboard<br/>6 Alarms]
+      SNS[Amazon SNS<br/>Email notifications]
+      APP -->|MySQL 3306| RDS
+      APP -->|Fetch DB password| SSM
+      APP -->|Logs + custom metrics| CW
+      CW -->|Alarm actions| SNS
+      NAT --> IGW
+      ALB -->|HTTP 8080| ASG
+    end
+
+    U --> DNS
+    DNS --> S3
+    DNS --> API
+    API --> ALB
+    ALB --- IGW
+    U -. Frontend API calls .-> API
